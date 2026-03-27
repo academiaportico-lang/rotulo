@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Rótulo Profissional</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js" defer></script>
+</head>
+<body>
+    <div class="wrapper">
+        <header class="cabecalho">
+            <div class="logo-col">
+                <img src="logoportico.jpg" alt="Logo" class="logo" id="logoEmpresaTopo">
+            </div>
+
+            <div class="dadosportico">
+                <p><strong id="nomeEmpresaTopo">PÓRTICO FITNESS EQUIPMENT</strong></p>
+                <p id="enderecoEmpresaTopo">Rodovia D. Pedro I, km 97 Sul - Mato Dentro</p>
+                <p>Itatiba - SP | CEP: 13252-800</p>
+                <p id="infoEmpresaTopo">CNPJ: 52.408.408/0001-09 | IE: 382.131.028.110</p>
+            </div>
+
+            <div class="volume-col">
+                <label for="volume">Volume:</label>
+                <input type="number" id="volume" value="1">
+            </div>
+        </header>
+
+        <section class="container-forms">
+            <div class="card-form dadosremetente">
+                <div class="card-header">Dados do Destinatário</div>
+                <div class="grid-campos">
+                    <label>Cliente:</label>
+                    <input type="text" name="remetente" placeholder="Nome do destinatário" style="text-transform: uppercase;">
+
+                    <label>CEP:</label>
+                    <div class="cep-group">
+                        <input type="text" name="cep" placeholder="00000-000">
+                        <button class="cep-btn" onclick="buscarCEP('cep','')">🔍</button>
+                    </div>
+
+                    <label>Endereço:</label>
+                    <input type="text" name="rua" class="auto" placeholder="Rua / Avenida">
+
+                    <label>Bairro:</label>
+                    <input type="text" name="bairro" class="auto">
+
+                    <label>Cidade/UF:</label>
+                    <div class="inline-group">
+                        <input type="text" name="cidade" class="auto" style="flex: 3;">
+                        <input type="text" name="estado" class="auto" style="flex: 1;" placeholder="UF">
+                    </div>
+
+                    <label>Número:</label>
+                    <input type="text" name="numero">
+
+                    <label>NF / Série:</label>
+                    <div class="inline-group">
+                        <input type="text" name="notafiscal" placeholder="Nota Fiscal">
+                        <input type="text" name="serie" placeholder="Série">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-form dadostransportes">
+                <div class="card-header">Dados da Transportadora</div>
+                <div class="grid-campos">
+                    <label>Empresa:</label>
+                    <input type="text" name="transportadora" placeholder="Nome da transportadora" style="text-transform: uppercase;">
+
+                    <label>CEP:</label>
+                    <div class="cep-group">
+                        <input type="text" name="ceptrans" placeholder="00000-000">
+                        <button class="cep-btn" onclick="buscarCEP('ceptrans','trans')">🔍</button>
+                    </div>
+
+                    <label>Endereço:</label>
+                    <input type="text" name="ruatrans" class="auto">
+
+                    <label>Bairro:</label>
+                    <input type="text" name="bairrotrans" class="auto">
+
+                    <label>Cidade/UF:</label>
+                    <div class="inline-group">
+                        <input type="text" name="cidadetrans" class="auto" style="flex: 3;">
+                        <input type="text" name="estadotrans" class="auto" style="flex: 1;" placeholder="UF">
+                    </div>
+
+                    <label>Número:</label>
+                    <input type="text" name="numerotrans">
+                </div>
+            </div>
+        </section>
+
+        <main class="acoes">
+            <div class="gerar-container">
+                <label for="qtd">Número de cópias:</label>
+                <input type="number" id="qtd" min="1" value="1">
+                <button class="btn-gerar" onclick="duplicar()">Gerar Etiquetas</button>
+                <a href="index.html" class="btn-voltar">Voltar ao Menu</a>
+            </div>
+            
+            <div id="area"></div>
+        </main>
+    </div>
+</body>
+</html>

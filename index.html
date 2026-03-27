@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Rótulos - Seleção</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .menu-container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #333; margin-bottom: 30px; }
+        .btn-empresa { 
+            display: block; width: 250px; padding: 20px; margin: 15px auto; 
+            font-size: 18px; font-weight: bold; border: none; border-radius: 8px; 
+            cursor: pointer; transition: transform 0.2s, background 0.2s;
+        }
+        .portico { background: #0056b3; color: white; }
+        .skj { background: #333; color: white; }
+        .btn-empresa:hover { transform: scale(1.05); opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <h1>Selecione a Empresa</h1>
+        <button class="btn-empresa portico" onclick="abrirRotulo('portico')">1 - PÓRTICO</button>
+        <button class="btn-empresa skj" onclick="abrirRotulo('skj')">2 - SKJ</button>
+    </div>
+
+    <script>
+        function abrirRotulo(empresa) {
+            // Passa a escolha pela URL para o rotulo.html reconhecer
+            window.location.href = `rotulo.html?empresa=${empresa}`;
+        }
+    </script>
+</body>
+</html>
